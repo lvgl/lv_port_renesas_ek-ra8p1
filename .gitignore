@@ -6,3 +6,4 @@ ra/*
 /JLinkLog.log
 /build/
 /.cache
+*.log
