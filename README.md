@@ -72,14 +72,25 @@ The benchmark configuration is direct double-buffered with D/AVE 2D enabled and 
 - Connect a USB C cable to DEBUG1 (J10) and your PC.
 
 ### Software setup
+
 - [Install FSP v6.5.0 Platform](https://www.renesas.com/en/software-tool/ra-flexible-software-package-fsp#overview).
   - When prompted, choose "Custom Install".
   - Ensure "Renesas RA" is included in your selection of "Additional Software" to install.
   - Ensure "Renesas FSP v6.5.0", "GNU ARM Embedded 13.2-Rel1" and "LLVM Embedded Toolchain for Arm 21.1.1" are selected
+- [Download the FSP v6.5.1 Pack](https://github.com/renesas/fsp/releases/tag/v6.5.1)
+  - On **Windows**, download the `FSP_Packs_v6.5.1.exe` file and run it
+  - On **Linux**, open download the `FSP_Packs_v6.5.1.zip` file. You will need to extract the `.zip` to your packs folder:
+    - Locate the e2 studio install location. The most reliable way to do this is going through **Help > CMSIS Pack Management > Renesas RA**. You'll be able to see the packs location on the top of the menu
+    - If the location is something like `~/.eclipse/com.renesas.platform_808163849/internal/projectgen/ra/packs` and the packs were download to the `Downloads` folder you can do:
+    ```bash
+    unzip -o ~/Downloads/FSP_Packs_v6.5.1.zip -d  ~/.eclipse/com.renesas.platform_808163849
+    ```
+    The directory structure in the ZIP overlaps with the packs install location. This is expected. The `unzip` process will 
+    update the directory structure with the new FSP files from the ZIP and preserve any existing FSP packs.    
 
 ### Run the project
 - Clone the repository
-  ```shell
+  ```bash
   git clone https://github.com/lvgl/lv_port_renesas_ek_ra8p1.git
   ```
 - Open e2 studio and go to **File > Open Projects from File System...**. Click "Directory"
@@ -102,7 +113,7 @@ The benchmark configuration is direct double-buffered with D/AVE 2D enabled and 
 
 ## LVGL Pro
 
-FSP 6.5.0 uses LVGL v9.5.0 which you can build your UI for using [LVGL Pro](https://lvgl.io/pro).
+FSP 6.5.1 uses LVGL v9.5.0 which you can build your UI for using [LVGL Pro](https://lvgl.io/pro).
 
 Check out the official [LVGL Pro e2 Studio integration documentation](https://lvgl.io/docs/pro/integration/renesas).
 
