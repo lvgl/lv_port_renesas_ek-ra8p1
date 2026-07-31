@@ -72,29 +72,10 @@ The benchmark configuration is direct double-buffered with D/AVE 2D enabled and 
 - Connect a USB C cable to DEBUG1 (J10) and your PC.
 
 ### Software setup
-- [Install e2 studio 2025-04.1 or newer (important) for your OS](https://www.renesas.com/en/software-tool/e2studio-information-rz-family).
-  On Linux, Ubuntu 22.04 or newer is required.
+- [Install FSP v6.5.0 Platform](https://www.renesas.com/en/software-tool/ra-flexible-software-package-fsp#overview).
   - When prompted, choose "Custom Install".
-  - Ensure "RA" is included in your selection of "Device Families" to install.
-  - Ensure "Renesas FSP Smart Configurator Core" and "Renesas FSP Smart Configurator ARM"
-    are included in your selection of "Customize Features".
-  - Ensure "LLVM Embedded Toolchain for Arm 18.1.3" is selected.
-- Install FSP Packs. v6.2.0 is required.
-  - On Windows, simply download FSP_Packs_v6.2.0.exe
-    [from here](https://github.com/renesas/fsp/releases) under "Assets" for the desired release.
-    Run the installer and follow the prompts.
-  - On Linux, download FSP_Packs_v6.2.0.zip
-    [from here](https://github.com/renesas/fsp/releases) under "Assets" for the desired release.
-    Locate the e2 studio install location. If it is `~/.local/share/renesas/e2_studio`
-    and the ZIP download is `~/Downloads/FSP_Packs_v6.2.0.zip`, unzip the file
-    with the following commands:
-    ```shell
-    cd ~/.local/share/renesas/e2_studio
-    unzip ~/Downloads/FSP_Packs_v6.2.0.zip
-    ```
-    The directory structure in the ZIP overlaps with the
-    e2_studio install location. This is expected. The `unzip` process will
-    update the directory structure with the new FSP files from the ZIP and preserve any existing FSP packs.
+  - Ensure "Renesas RA" is included in your selection of "Additional Software" to install.
+  - Ensure "Renesas FSP v6.5.0", "GNU ARM Embedded 13.2-Rel1" and "LLVM Embedded Toolchain for Arm 21.1.1" are selected
 
 ### Run the project
 - Clone the repository
@@ -103,6 +84,7 @@ The benchmark configuration is direct double-buffered with D/AVE 2D enabled and 
   ```
 - Open e2 studio and go to **File > Open Projects from File System...**. Click "Directory"
   and navigate to the cloned project and then click "Finish".
+- Ensure "LLVM Embedded Toolchain for Arm 21.1.1" is selected as the toolchain in **Project > Properties > C/C++ Build > Settings > Toolchain**.
 - Click the hammer to build the project. If it is greyed-out, first single-click the project
   "lv_ek_ra8p1" in the left sidebar and the hammer should become clickable.
 - To upload and run the project, click the bug (debug) icon. The debugger will break (stop execution)
@@ -117,6 +99,12 @@ The benchmark configuration is direct double-buffered with D/AVE 2D enabled and 
 - In the previous section, the project was run using the debugger.
   Simply continue using the interactive debugger in e2 studio to debug your program.
   Set breakpoints, continue, step, etc. as with any other Eclipse-based IDE.
+
+## LVGL Pro
+
+FSP 6.5.0 uses LVGL v9.5.0 which you can build your UI for using [LVGL Pro](https://lvgl.io/pro).
+
+Check out the official [LVGL Pro e2 Studio integration documentation](https://lvgl.io/docs/pro/integration/renesas).
 
 ## Notes
 
@@ -139,5 +127,5 @@ You can open any serial terminal on your PC to view it.
 
 If you find any issues with the development board feel free to open an Issue in this repository. For LVGL related issues (features, bugs, etc) please use the main [lvgl repository](https://github.com/lvgl/lvgl).
 
-If you found a bug and found a solution too please send a Pull request. If you are new to Pull requests refer to [Our Guide](https://docs.lvgl.io/master/CONTRIBUTING.html#pull-request) to learn the basics.
+If you found a bug and found a solution too please send a Pull request. If you are new to Pull requests refer to [Our Guide](https://lvgl.io/docs/open/contributing/pull_requests) to learn the basics.
 
