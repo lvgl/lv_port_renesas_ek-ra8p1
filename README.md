@@ -18,29 +18,31 @@ You can purchase an EK-RA8P1 from [here](https://www.renesas.com/en/design-resou
 
 The benchmark configuration is direct double-buffered with D/AVE 2D enabled and using aligned fonts.
 
+LVGL refreshes the display every 33 ms (the default `LV_DEF_REFR_PERIOD`), so the frame rate is capped at about 30 FPS.
+
 <a href="https://www.youtube.com/watch?v=PoxDoQp51G8">
     <img src="https://github.com/user-attachments/assets/e2d3b24c-3fb4-4dab-bf80-73f72c4f6781" width="75%">
 </a>
 
 | Name                      | Avg. CPU | Avg. FPS | Avg. time | render time | flush time |
 | :------------------------ | -------: | -------: | --------: | ----------: | ---------: |
-| Empty screen              | 91%      | 57       | 14        | 6           | 8          |
-| Moving wallpaper          | 96%      | 29       | 32        | 20          | 12         |
-| Single rectangle          | 90%      | 58       | 14        | 0           | 14         |
-| Multiple rectangles       | 91%      | 58       | 14        | 3           | 11         |
-| Multiple RGB images       | 91%      | 57       | 11        | 3           | 8          |
-| Multiple ARGB images      | 92%      | 57       | 10        | 3           | 7          |
-| Rotated ARGB images       | 90%      | 58       | 11        | 2           | 9          |
-| Multiple labels           | 91%      | 58       | 15        | 9           | 6          |
-| Screen sized text         | 97%      | 26       | 35        | 32          | 3          |
-| Multiple arcs             | 94%      | 58       | 14        | 8           | 6          |
-| Containers                | 71%      | 58       | 11        | 3           | 8          |
-| Containers with overlay   | 94%      | 29       | 33        | 28          | 5          |
-| Containers with opa       | 70%      | 58       | 11        | 3           | 8          |
-| Containers with opa_layer | 89%      | 44       | 19        | 13          | 6          |
-| Containers with scrolling | 95%      | 29       | 31        | 24          | 7          |
-| Widgets demo              | 96%      | 29       | 30        | 20          | 10         |
-| All scenes avg.           | 89%      | 47       | 19        | 11          | 8          |
+| Empty screen              | 7%       | 29       | 14        | 7           | 7          |
+| Moving wallpaper          | 11%      | 29       | 32        | 19          | 13         |
+| Single rectangle          | 3%       | 29       | 7         | 0           | 7          |
+| Multiple rectangles       | 6%       | 29       | 11        | 3           | 8          |
+| Multiple RGB images       | 9%       | 30       | 13        | 5           | 8          |
+| Multiple ARGB images      | 8%       | 29       | 14        | 6           | 8          |
+| Rotated ARGB images       | 5%       | 29       | 12        | 4           | 8          |
+| Multiple labels           | 22%      | 29       | 18        | 11          | 7          |
+| Screen sized text         | 46%      | 24       | 37        | 32          | 5          |
+| Multiple arcs             | 9%       | 30       | 16        | 8           | 8          |
+| Containers                | 26%      | 29       | 13        | 5           | 8          |
+| Containers with overlay   | 26%      | 29       | 33        | 29          | 4          |
+| Containers with opa       | 25%      | 29       | 14        | 6           | 8          |
+| Containers with opa_layer | 61%      | 26       | 27        | 19          | 8          |
+| Containers with scrolling | 43%      | 29       | 31        | 26          | 5          |
+| Widgets demo              | 36%      | 28       | 28        | 22          | 6          |
+| All scenes avg.           | 21%      | 28       | 19        | 12          | 7          |
 
 
 ## Specification
